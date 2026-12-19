@@ -53,6 +53,7 @@ export default function LeaderboardPage() {
     storeHuntCircuits, 
     touristHunts,
     currentUser,
+    registeredAccounts,
     loyaltyWallet,
     awardLoyaltyPoints,
     playDeliveryChime
@@ -66,7 +67,7 @@ export default function LeaderboardPage() {
     return calculateCardProgression(storeHunterStamps, passportStamps);
   }, [storeHunterStamps, passportStamps]);
 
-  // Seeded Community Leaderboard
+  // Live Community Leaderboard (Real Registered Accounts Only — No Mock Users)
   const leaderboardUsers: LeaderboardUser[] = useMemo(() => {
     const userItem: LeaderboardUser = {
       id: currentUser?.id || 'user-current',
@@ -82,111 +83,30 @@ export default function LeaderboardPage() {
       storesHunted: cardProgression.totalStoresVisited,
       landmarksCleared: passportStamps.length,
       currentStreak: cardProgression.storeStreakCount,
-      badges: ['Founding Member', 'Vanguard Operator', cardProgression.levelTitle]
+      badges: ['Founding Member', cardProgression.levelTitle]
     };
 
-    const peerUsers: LeaderboardUser[] = [
-      {
-        id: 'user-eleanor',
-        name: 'Eleanor Vance',
-        town: 'Ossipee',
-        avatar: '🏺',
-        level: 4,
-        levelTitle: 'Master Navigator',
-        badgeIcon: '💎',
-        cardSkin: 'sapphire',
-        xp: 1120,
-        multiplier: 1.5,
-        storesHunted: 14,
-        landmarksCleared: 8,
-        currentStreak: 2,
-        badges: ['Master Antique Hunter', 'Lakes Navigator']
-      },
-      {
-        id: 'user-walter',
-        name: 'Walter Henderson',
-        town: 'Effingham',
-        avatar: '🛠️',
-        level: 4,
-        levelTitle: 'Master Navigator',
-        badgeIcon: '💎',
-        cardSkin: 'sapphire',
-        xp: 980,
-        multiplier: 1.5,
-        storesHunted: 11,
-        landmarksCleared: 6,
-        currentStreak: 1,
-        badges: ['Timber Pioneer', 'Valley Scout']
-      },
-      {
-        id: 'user-brenda',
-        name: 'Brenda O’Connor',
-        town: 'Wolfeboro',
-        avatar: '☕',
-        level: 3,
-        levelTitle: 'Store Hunter Specialist',
-        badgeIcon: '⚡',
-        cardSkin: 'gold',
-        xp: 620,
-        multiplier: 1.25,
-        storesHunted: 8,
-        landmarksCleared: 5,
-        currentStreak: 3,
-        badges: ['Sweet Tooth Explorer', 'Lake Navigator']
-      },
-      {
-        id: 'user-timothy',
-        name: 'Timothy Walsh',
-        town: 'Freedom',
-        avatar: '🧀',
-        level: 3,
-        levelTitle: 'Store Hunter Specialist',
-        badgeIcon: '⚡',
-        cardSkin: 'gold',
-        xp: 540,
-        multiplier: 1.25,
-        storesHunted: 7,
-        landmarksCleared: 4,
-        currentStreak: 2,
-        badges: ['Harvest Connoisseur']
-      },
-      {
-        id: 'user-jackson',
-        name: 'Jackson Reid',
-        town: 'Conway',
-        avatar: '⛰️',
-        level: 3,
-        levelTitle: 'Store Hunter Specialist',
-        badgeIcon: '⚡',
-        cardSkin: 'gold',
-        xp: 490,
-        multiplier: 1.25,
-        storesHunted: 6,
-        landmarksCleared: 5,
-        currentStreak: 1,
-        badges: ['Alpine Scout', 'Outfitter Pioneer']
-      },
-      {
-        id: 'user-maya',
-        name: 'Maya Greenwood',
-        town: 'Tamworth',
-        avatar: '🎭',
-        level: 2,
-        levelTitle: 'Town Scout',
-        badgeIcon: '🌲',
-        cardSkin: 'emerald',
-        xp: 280,
-        multiplier: 1.1,
-        storesHunted: 4,
-        landmarksCleared: 4,
-        currentStreak: 1,
-        badges: ['Culture Seeker']
-      }
-    ];
+    const otherRegistered: LeaderboardUser[] = (registeredAccounts || [])
+      .filter((acc) => acc.id !== userItem.id)
+      .map((acc) => ({
+        id: acc.id,
+        name: acc.name,
+        town: acc.town || 'Carroll County',
+        avatar: acc.avatar || '🌲',
+        level: 1,
+        levelTitle: 'Novice Pioneer',
+        badgeIcon: '🥉',
+        cardSkin: 'bronze',
+        xp: 0,
+        multiplier: 1.0,
+        storesHunted: 0,
+        landmarksCleared: 0,
+        currentStreak: 0,
+        badges: [acc.badge || 'Verified Member']
+      }));
 
-    const list = [userItem, ...peerUsers];
-    return list.sort((a, b) => b.xp - a.xp);
-  }, [currentUser, cardProgression, passportStamps]);
+    return [userItem, ...otherRegistered].sort((a, b) => b.xp - a.xp);
+  }, [currentUser, registeredAccounts, cardProgression, passportStamps]);
 
   // Town Standings Calculation
   const townStandings = useMemo(() => {
