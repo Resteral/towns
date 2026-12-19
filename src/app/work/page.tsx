@@ -5,13 +5,14 @@ import Link from 'next/link';
 import { useNfcStore } from '@/lib/store';
 import { TradeCategory, WorkRequest } from '@/lib/types';
 import ImageUpload from '@/components/ImageUpload';
+import BeforeAfterSlider from '@/components/BeforeAfterSlider';
 import AuthModal from '@/components/AuthModal';
 import { 
   Wrench, Phone, Mail, ExternalLink, 
   MapPin, Clock, DollarSign, PlusCircle, CheckCircle2, 
   Search, Filter, ShieldCheck, Flame, MessageSquare, 
   ArrowRight, ThumbsUp, Send, Briefcase, Star, AlertCircle, RefreshCw, UserCheck,
-  Truck, Check
+  Truck, Check, Camera
 } from 'lucide-react';
 
 const CATEGORY_LABELS: Record<TradeCategory, { label: string; icon: string }> = {
@@ -33,13 +34,30 @@ export default function WorkAndTradesPage() {
     workRequests, 
     addWorkRequest,
     incrementWorkRequestQuotes,
+    beforeAfterShowcases,
+    addBeforeAfterShowcase,
+    likeShowcase,
     activeTown,
     towns,
     currentUser
   } = useNfcStore();
 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'jobs' | 'post_job' | 'dispatch'>('jobs');
+  const [activeTab, setActiveTab] = useState<'jobs' | 'before_after' | 'post_job' | 'dispatch'>('jobs');
+
+  // Before & After Job Showcase Form State
+  const [showAddShowcaseForm, setShowAddShowcaseForm] = useState(false);
+  const [baTitle, setBaTitle] = useState('');
+  const [baBusinessName, setBaBusinessName] = useState(currentUser?.name || '');
+  const [baCategory, setBaCategory] = useState<TradeCategory>('carpentry');
+  const [baTown, setBaTown] = useState(currentUser?.town || activeTown?.name || 'Effingham');
+  const [baPhone, setBaPhone] = useState(currentUser?.phone || '(603) ');
+  const [baBudget, setBaBudget] = useState('');
+  const [baDuration, setBaDuration] = useState('');
+  const [baDescription, setBaDescription] = useState('');
+  const [baBeforeImage, setBaBeforeImage] = useState('');
+  const [baAfterImage, setBaAfterImage] = useState('');
+  const [baSuccess, setBaSuccess] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<TradeCategory | 'all'>('all');
   const [selectedTown, setSelectedTown] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -89,6 +107,53 @@ export default function WorkAndTradesPage() {
       return matchCat && matchTown && matchQuery;
     });
   }, [workRequests, selectedCategory, selectedTown, searchQuery]);
+
+  // Handle Post Before & After Job Showcase
+  const handleCreateBeforeAfter = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!baTitle.trim() || !baBusinessName.trim() || !baBeforeImage || !baAfterImage) return;
+
+    addBeforeAfterShowcase({
+      businessName: baBusinessName.trim(),
+      businessCategory: baCategory,
+      projectTitle: baTitle.trim(),
+      description: baDescription.trim() || 'Completed local trade transformation in Carroll County, NH.',
+      town: baTown,
+      state: 'NH',
+      beforeImageUrl: baBeforeImage,
+      afterImageUrl: baAfterImage,
+      costOrBudgetEstimate: baBudget.trim() || undefined,
+      timeToComplete: baDuration.trim() || undefined,
+      contactPhone: baPhone.trim() || '(508) 507-0305',
+      rating: 5.0,
+    });
+
+    setBaSuccess(true);
+    setTimeout(() => {
+      setBaSuccess(false);
+      setShowAddShowcaseForm(false);
+      setBaTitle('');
+      setBaDescription('');
+      setBaBudget('');
+      setBaDuration('');
+      setBaBeforeImage('');
+      setBaAfterImage('');
+    }, 1500);
+  };
+
+  // Filtered Before & After Showcases
+  const filteredShowcases = useMemo(() => {
+    return beforeAfterShowcases.filter((s) => {
+      const matchCat = selectedCategory === 'all' || s.businessCategory === selectedCategory;
+      const matchTown = selectedTown === 'all' || s.town.toLowerCase().includes(selectedTown.toLowerCase());
+      const matchQuery =
+        !searchQuery ||
+        s.projectTitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        s.businessName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        s.description.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchCat && matchTown && matchQuery;
+    });
+  }, [beforeAfterShowcases, selectedCategory, selectedTown, searchQuery]);
 
   // Handle Homeowner Post Submit
   const handleCreateJob = (e: React.FormEvent) => {
@@ -173,6 +238,18 @@ export default function WorkAndTradesPage() {
             >
               <Briefcase className="w-4 h-4" />
               <span>Local Job Board ({workRequests.length})</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('before_after')}
+              className={`px-5 py-2.5 rounded-2xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 ${
+                activeTab === 'before_after'
+                  ? 'bg-emerald-400 text-black shadow-lg shadow-emerald-400/20 scale-105'
+                  : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35'
+              }`}
+            >
+              <Camera className="w-4 h-4" />
+              <span>Before &amp; After Jobs ({beforeAfterShowcases.length})</span>
             </button>
 
             <button
@@ -740,6 +817,278 @@ export default function WorkAndTradesPage() {
                 </a>
               </div>
             </div>
+          </div>
+        )}
+
+        {/* TAB: BEFORE & AFTER JOBS SHOWCASE */}
+        {activeTab === 'before_after' && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-3xl bg-white/[0.03] border border-white/10">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+                  <Camera className="w-5 h-5 text-emerald-400" />
+                  <span>Before &amp; After Job Transformations</span>
+                </h2>
+                <p className="text-xs text-zinc-400 mt-0.5">
+                  Drag the slider or switch to side-by-side view to see real Carroll County contractor &amp; repair work.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowAddShowcaseForm(!showAddShowcaseForm)}
+                className="px-5 py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shrink-0 shadow-lg shadow-emerald-500/20"
+              >
+                <PlusCircle className="w-4 h-4" />
+                <span>{showAddShowcaseForm ? 'Close Upload Form' : 'Post Before & After Job'}</span>
+              </button>
+            </div>
+
+            {/* Post Before & After Job Form */}
+            {showAddShowcaseForm && (
+              <form
+                onSubmit={handleCreateBeforeAfter}
+                className="p-6 rounded-3xl bg-[#0e0f16] border border-emerald-500/35 space-y-5 shadow-2xl"
+              >
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <h3 className="text-base font-black text-white">
+                    Upload a Completed Before &amp; After Job
+                  </h3>
+                  <span className="text-[10px] font-mono text-emerald-300 uppercase">
+                    Interactive Slider Auto-Generated
+                  </span>
+                </div>
+
+                {baSuccess ? (
+                  <div className="p-6 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-center space-y-2">
+                    <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
+                    <div className="text-base font-black text-white">Before &amp; After Job Published!</div>
+                    <p className="text-xs text-zinc-300">Your interactive comparison slider is now live on the board.</p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 rounded-2xl bg-black/40 border border-rose-500/25 space-y-2">
+                        <span className="text-xs font-black uppercase text-rose-300">1. Before Photo *</span>
+                        <ImageUpload
+                          value={baBeforeImage}
+                          onChange={setBaBeforeImage}
+                          label="Upload BEFORE Photo"
+                        />
+                      </div>
+
+                      <div className="p-4 rounded-2xl bg-black/40 border border-emerald-500/25 space-y-2">
+                        <span className="text-xs font-black uppercase text-emerald-300">2. After Photo *</span>
+                        <ImageUpload
+                          value={baAfterImage}
+                          onChange={setBaAfterImage}
+                          label="Upload AFTER Photo"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      <input
+                        type="text"
+                        required
+                        value={baTitle}
+                        onChange={(e) => setBaTitle(e.target.value)}
+                        placeholder="Job Title (e.g. Cedar Deck Rebuild) *"
+                        className="px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-xs text-white focus:border-emerald-400 outline-none"
+                      />
+                      <input
+                        type="text"
+                        required
+                        value={baBusinessName}
+                        onChange={(e) => setBaBusinessName(e.target.value)}
+                        placeholder="Contractor / Business Name *"
+                        className="px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-xs text-white focus:border-emerald-400 outline-none"
+                      />
+                      <select
+                        value={baCategory}
+                        onChange={(e) => setBaCategory(e.target.value as TradeCategory)}
+                        className="px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs text-white focus:border-emerald-400 outline-none"
+                      >
+                        {Object.entries(CATEGORY_LABELS).map(([k, v]) => (
+                          <option key={k} value={k}>
+                            {v.icon} {v.label}
+                          </option>
+                        ))}
+                      </select>
+
+                      <select
+                        value={baTown}
+                        onChange={(e) => setBaTown(e.target.value)}
+                        className="px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs text-white focus:border-emerald-400 outline-none"
+                      >
+                        {towns.map((t) => (
+                          <option key={t.id} value={t.name}>
+                            {t.name}, NH
+                          </option>
+                        ))}
+                      </select>
+
+                      <input
+                        type="tel"
+                        value={baPhone}
+                        onChange={(e) => setBaPhone(e.target.value)}
+                        placeholder="Contact Phone (Call or Text)"
+                        className="px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-xs text-white font-mono focus:border-emerald-400 outline-none"
+                      />
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={baBudget}
+                          onChange={(e) => setBaBudget(e.target.value)}
+                          placeholder="Cost (e.g. $1,200)"
+                          className="px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-xs text-white focus:border-emerald-400 outline-none"
+                        />
+                        <input
+                          type="text"
+                          value={baDuration}
+                          onChange={(e) => setBaDuration(e.target.value)}
+                          placeholder="Time (e.g. 2 days)"
+                          className="px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-xs text-white focus:border-emerald-400 outline-none"
+                        />
+                      </div>
+
+                      <textarea
+                        rows={2}
+                        value={baDescription}
+                        onChange={(e) => setBaDescription(e.target.value)}
+                        placeholder="Describe what was done (materials used, problem solved, etc.)"
+                        className="sm:col-span-2 lg:col-span-3 px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-xs text-white focus:border-emerald-400 outline-none resize-none"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-end gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setShowAddShowcaseForm(false)}
+                        className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-bold"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={!baBeforeImage || !baAfterImage || !baTitle.trim() || !baBusinessName.trim()}
+                        className="px-6 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 disabled:opacity-40 text-black text-xs font-black uppercase tracking-wider"
+                      >
+                        Publish Before &amp; After
+                      </button>
+                    </div>
+                  </>
+                )}
+              </form>
+            )}
+
+            {/* Showcases Grid */}
+            {filteredShowcases.length === 0 ? (
+              <div className="p-12 rounded-3xl bg-white/[0.02] border border-white/10 text-center space-y-4">
+                <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400">
+                  <Camera className="w-8 h-8" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-xl font-black text-white">No Before &amp; After Jobs Posted Yet</h3>
+                  <p className="text-xs text-zinc-400 max-w-md mx-auto">
+                    Contractors &amp; locals: upload a Before and After photo of your completed deck, plow job, paint, cleanup, or repair to showcase your work with an interactive comparison slider!
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowAddShowcaseForm(true)}
+                  className="px-6 py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-black font-black text-xs uppercase tracking-wider inline-flex items-center gap-2"
+                >
+                  <PlusCircle className="w-4 h-4" />
+                  <span>Upload First Before &amp; After Job</span>
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {filteredShowcases.map((item) => {
+                  const catInfo = CATEGORY_LABELS[item.businessCategory] || CATEGORY_LABELS.other;
+                  return (
+                    <div
+                      key={item.id}
+                      className="p-5 rounded-3xl bg-[#0c0c14] border border-white/10 hover:border-emerald-400/35 transition-all space-y-4 shadow-xl"
+                    >
+                      <BeforeAfterSlider
+                        beforeImage={item.beforeImageUrl}
+                        afterImage={item.afterImageUrl}
+                        beforeLabel="BEFORE"
+                        afterLabel="AFTER"
+                      />
+
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">
+                            {catInfo.icon} {catInfo.label}
+                          </span>
+                          <span className="text-xs text-zinc-400 flex items-center gap-1">
+                            <MapPin className="w-3.5 h-3.5 text-amber-400" />
+                            {item.town}, {item.state}
+                          </span>
+                        </div>
+
+                        <h3 className="text-lg font-black text-white">{item.projectTitle}</h3>
+                        <p className="text-xs text-amber-300 font-bold">By {item.businessName}</p>
+                        <p className="text-xs text-zinc-300 leading-relaxed">{item.description}</p>
+
+                        {(item.costOrBudgetEstimate || item.timeToComplete) && (
+                          <div className="flex flex-wrap gap-3 pt-1 text-[11px] font-mono text-zinc-400">
+                            {item.costOrBudgetEstimate && (
+                              <span className="flex items-center gap-1 text-emerald-300">
+                                <DollarSign className="w-3.5 h-3.5" />
+                                {item.costOrBudgetEstimate}
+                              </span>
+                            )}
+                            {item.timeToComplete && (
+                              <span className="flex items-center gap-1">
+                                <Clock className="w-3.5 h-3.5 text-amber-400" />
+                                {item.timeToComplete}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => likeShowcase(item.id)}
+                          className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+                            item.userLiked
+                              ? 'bg-amber-400 text-black'
+                              : 'bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10'
+                          }`}
+                        >
+                          <ThumbsUp className="w-3.5 h-3.5" />
+                          <span>{item.likesCount || 0}</span>
+                        </button>
+
+                        <div className="flex items-center gap-2">
+                          <a
+                            href={`tel:${item.contactPhone.replace(/[^0-9]/g, '')}`}
+                            className="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/35 text-emerald-300 text-xs font-bold flex items-center gap-1.5"
+                          >
+                            <Phone className="w-3.5 h-3.5" />
+                            <span>Call</span>
+                          </a>
+                          <a
+                            href={`sms:${item.contactPhone.replace(/[^0-9]/g, '')}`}
+                            className="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black text-xs font-black flex items-center gap-1.5"
+                          >
+                            <MessageSquare className="w-3.5 h-3.5" />
+                            <span>Text for Quote</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
 
