@@ -45,7 +45,7 @@ export default function EmbedsStudioPage() {
   data-widget="${widgetType}"
   data-accent="${accentColor}">
 </div>
-<script src="https://townraise.org/embed/widget.js" async defer></script>
+<script src="https://unitedoasis.net/embed/widget.js" async defer></script>
 <!-- /Townraise Verified Badge -->`;
 
   const handleCopyCode = () => {

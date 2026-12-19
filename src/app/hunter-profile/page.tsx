@@ -174,7 +174,7 @@ export default function HunterProfilePage() {
     loginUser({
       id: currentUser?.id || `member-${Date.now()}`,
       name: name.trim(),
-      email: email.trim() || currentUser?.email || 'member@townraise.com',
+      email: email.trim() || currentUser?.email || 'member@unitedoasis.net',
       phone: phone.trim(),
       role: currentUser?.role || 'resident',
       avatar,
@@ -228,7 +228,7 @@ export default function HunterProfilePage() {
   const qrData =
     typeof window !== 'undefined'
       ? `${window.location.origin}/profile?member=${encodeURIComponent(memberId)}`
-      : `https://townraise.com/profile?member=${encodeURIComponent(memberId)}`;
+      : `https://unitedoasis.net/profile?member=${encodeURIComponent(memberId)}`;
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=ffffff&color=000000&data=${encodeURIComponent(
     qrData
   )}`;

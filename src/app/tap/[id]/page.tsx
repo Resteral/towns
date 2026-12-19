@@ -113,7 +113,7 @@ export default function TapRouterPage() {
               id: `user-${foundCard.id}`,
               name: foundCard.adminProvisionedUser,
               phone: foundCard.adminProvisionedPhone || '(603) 986-7104',
-              email: foundCard.adminProvisionedEmail || `${foundCard.adminProvisionedUser.toLowerCase().replace(/\s+/g, '')}@townraise.org`,
+              email: foundCard.adminProvisionedEmail || `${foundCard.adminProvisionedUser.toLowerCase().replace(/\s+/g, '')}@unitedoasis.net`,
               role: foundCard.adminAccessRole === 'driver' ? 'driver' : foundCard.adminAccessRole === 'contractor' ? 'contractor' : 'merchant',
               town: (foundCard.adminAssignedTown || 'Effingham').split(',')[0],
               state: 'NH',

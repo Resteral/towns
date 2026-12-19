@@ -1455,7 +1455,7 @@ export default function StorefrontCustomizerStudio({
                     {formData.businessName} Tabletop QR Code
                   </h4>
                   <p className="text-xs font-mono text-zinc-400">
-                    Points to: https://townraise.org/site/{formData.slug}
+                    Points to: https://unitedoasis.net/site/{formData.slug}
                   </p>
                 </div>
 

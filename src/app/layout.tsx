@@ -17,8 +17,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Townraise | Local Storefronts, Digital Menus & Food Delivery Driver App",
-  description: "Accelerate your 5-star Google Reviews, browse local restaurant menus, explore tourist scavenger hunts, and manage real-time courier food delivery dispatch across Carroll County.",
+  metadataBase: new URL("https://unitedoasis.net"),
+  title: "United Oasis | Local Deals, 4x4 Delivery & Free NFC Rewards",
+  description: "Carroll County's local hub for shopping deals, Home Depot penny finds, 4x4 courier pickups, and free custom NFC reward cards at unitedoasis.net.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [

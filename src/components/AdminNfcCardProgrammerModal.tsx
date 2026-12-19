@@ -86,7 +86,7 @@ export default function AdminNfcCardProgrammerModal({
   const [createdCard, setCreatedCard] = useState<NfcCardConfig | null>(null);
 
   // Generate target Magic Tap URL
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://townraise.org';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://unitedoasis.net';
   const effectiveCardId = createdCard?.id || `card-adm-${Date.now().toString(36)}`;
   const targetMagicUrl = `${origin}/tap/${effectiveCardId}?magicToken=${magicToken}&role=${role}`;
 
@@ -155,7 +155,7 @@ export default function AdminNfcCardProgrammerModal({
     e.preventDefault();
     const finalRecipient = recipientName.trim() || `${businessName} Manager`;
     const finalPhone = phone.trim() || '603-986-7104';
-    const finalEmail = email.trim() || `${finalRecipient.toLowerCase().replace(/\s+/g, '')}@townraise.org`;
+    const finalEmail = email.trim() || `${finalRecipient.toLowerCase().replace(/\s+/g, '')}@unitedoasis.net`;
 
     const cardPayload: NfcCardConfig = {
       id: effectiveCardId,
@@ -742,7 +742,7 @@ export default function AdminNfcCardProgrammerModal({
 
               <div className="text-[10px] font-mono text-neutral-600 space-y-1 border-t pt-3">
                 <p><strong>Instructions:</strong> Tap this NFC smart card or scan the QR code with any smartphone camera to automatically log in and manage orders, inventory, reviews, and courier dispatch.</p>
-                <p><strong>Master Administrator:</strong> Sean Martin • (603) 986-7104 • townraise.org</p>
+                <p><strong>Master Administrator:</strong> Sean Martin • (603) 986-7104 • unitedoasis.net</p>
               </div>
             </div>
 

@@ -13,7 +13,7 @@ export interface NfcToolsFormattedPayload {
  * Builds the effective target URL for a given card configuration
  */
 export function buildCardTargetUrl(card: NfcCardConfig, origin?: string): string {
-  const base = origin || (typeof window !== 'undefined' ? window.location.origin : 'https://townraise.org');
+  const base = origin || (typeof window !== 'undefined' ? window.location.origin : 'https://unitedoasis.net');
 
   switch (card.profileType) {
     case 'digital_biz_card':

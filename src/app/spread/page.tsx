@@ -46,7 +46,7 @@ export default function SpreadTheWordPage() {
   const [bannerStyle, setBannerStyle] = useState<'roadside_vinyl' | 'vertical_stand' | 'window_marquee'>('roadside_vinyl');
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string>('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [shareUrl, setShareUrl] = useState('https://townraise.org');
+  const [shareUrl, setShareUrl] = useState('https://unitedoasis.net');
   const [showQrModal, setShowQrModal] = useState(false);
 
   useEffect(() => {
@@ -368,7 +368,7 @@ export default function SpreadTheWordPage() {
                       <div className="w-48 h-48 bg-black flex items-center justify-center text-white">QR Code</div>
                     )}
                     <div className="text-xs font-mono font-black text-black">
-                      townraise.org
+                      unitedoasis.net
                     </div>
                   </div>
                 </div>
@@ -613,7 +613,7 @@ export default function SpreadTheWordPage() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleCopy('t1', `🚀 Big news for Carroll County! We just launched Townraise (https://townraise.org) — a 100% independent, zero-commission network uniting local diners, trade contractors, farm stands, and roadside shops.\n\nUnlike DoorDash or corporate platforms taking 30% cuts, our local network keeps 100% of dollars in our towns. We also have express 4x4 mountain courier delivery and tourist scavenger hunts with real discounts.\n\nCheck out the live town lattice or order delivery straight to your door: https://townraise.org\nQuestions or local business onboarding? Call/text Sean Martin: (508) 507-0305.`)}
+                    onClick={() => handleCopy('t1', `🚀 Big news for Carroll County! We just launched Townraise (https://unitedoasis.net) — a 100% independent, zero-commission network uniting local diners, trade contractors, farm stands, and roadside shops.\n\nUnlike DoorDash or corporate platforms taking 30% cuts, our local network keeps 100% of dollars in our towns. We also have express 4x4 mountain courier delivery and tourist scavenger hunts with real discounts.\n\nCheck out the live town lattice or order delivery straight to your door: https://unitedoasis.net\nQuestions or local business onboarding? Call/text Sean Martin: (508) 507-0305.`)}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all cursor-pointer"
                   >
                     {copiedKey === 't1' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -631,7 +631,7 @@ export default function SpreadTheWordPage() {
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button
                     type="button"
-                    onClick={() => shareToFacebook(`🚀 Big news for Carroll County! We launched Townraise (https://townraise.org) — zero-commission local food delivery, trade contractors, and local business directory.`)}
+                    onClick={() => shareToFacebook(`🚀 Big news for Carroll County! We launched Townraise (https://unitedoasis.net) — zero-commission local food delivery, trade contractors, and local business directory.`)}
                     className="px-3 py-1.5 rounded-xl bg-[#1877F2] hover:opacity-90 text-white text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
                   >
                     <Share2 className="w-3 h-3" /> Share to Facebook
@@ -666,7 +666,7 @@ export default function SpreadTheWordPage() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleCopy('t2', `🍔 Craving fresh steak & cheese subs, stone-baked pizza, or slow-smoked BBQ in Carroll County? You can now order directly from local favorites like PNB Eats Roadside Grill, Smoke World, and Yankee Smokehouse with direct local courier delivery.\n\nSupport our local restaurant crews without corporate markup:\n👉 https://townraise.org/eats\n\nCourier dispatch by Sean Martin: (508) 507-0305.`)}
+                    onClick={() => handleCopy('t2', `🍔 Craving fresh steak & cheese subs, stone-baked pizza, or slow-smoked BBQ in Carroll County? You can now order directly from local favorites like PNB Eats Roadside Grill, Smoke World, and Yankee Smokehouse with direct local courier delivery.\n\nSupport our local restaurant crews without corporate markup:\n👉 https://unitedoasis.net/eats\n\nCourier dispatch by Sean Martin: (508) 507-0305.`)}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all cursor-pointer"
                   >
                     {copiedKey === 't2' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -681,7 +681,7 @@ export default function SpreadTheWordPage() {
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button
                     type="button"
-                    onClick={() => shareToFacebook(`🍔 Order direct from Carroll County local roadside grills & smokehouse BBQ with express local courier delivery: https://townraise.org/eats`)}
+                    onClick={() => shareToFacebook(`🍔 Order direct from Carroll County local roadside grills & smokehouse BBQ with express local courier delivery: https://unitedoasis.net/eats`)}
                     className="px-3 py-1.5 rounded-xl bg-[#1877F2] hover:opacity-90 text-white text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
                   >
                     <Share2 className="w-3 h-3" /> Share to Facebook
@@ -708,7 +708,7 @@ export default function SpreadTheWordPage() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleCopy('t3', `Attention Carroll County contractors, carpenters, tree service pros, electricians, and plumbers:\n\nStop paying hundreds for lead fees on Angi or Thumbtack. You can now list your trade services, before/after showcases, and receive direct homeowner job requests on Townraise for 100% free.\n\nRegister your trade profile here: https://townraise.org/work\nDirect contact: Sean Martin (508) 507-0305.`)}
+                    onClick={() => handleCopy('t3', `Attention Carroll County contractors, carpenters, tree service pros, electricians, and plumbers:\n\nStop paying hundreds for lead fees on Angi or Thumbtack. You can now list your trade services, before/after showcases, and receive direct homeowner job requests on Townraise for 100% free.\n\nRegister your trade profile here: https://unitedoasis.net/work\nDirect contact: Sean Martin (508) 507-0305.`)}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all cursor-pointer"
                   >
                     {copiedKey === 't3' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -717,7 +717,7 @@ export default function SpreadTheWordPage() {
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-[#06060a] border border-white/5 font-mono text-xs text-slate-300 leading-relaxed">
-                  Attention Carroll County contractors: Stop paying lead fees on Angi. List your services and receive direct homeowner requests on Townraise for 100% free: https://townraise.org/work
+                  Attention Carroll County contractors: Stop paying lead fees on Angi. List your services and receive direct homeowner requests on Townraise for 100% free: https://unitedoasis.net/work
                 </div>
               </div>
 
@@ -753,7 +753,7 @@ export default function SpreadTheWordPage() {
                   <div className="w-64 h-64 bg-black flex items-center justify-center text-white">QR Code</div>
                 )}
                 <div className="text-black font-mono font-black text-xs pt-3">
-                  townraise.org
+                  unitedoasis.net
                 </div>
               </div>
 
@@ -826,7 +826,7 @@ export default function SpreadTheWordPage() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleCopy('p2', `"Hey, are you taking on any new residential projects around Carroll County? We built Townraise where local homeowners post carpentry, tree clearing, electrical, and plowing jobs. You get listed with verified photo showcases of your past work and receive direct phone requests with zero lead fees. Check it out at townraise.org/work."`)}
+                    onClick={() => handleCopy('p2', `"Hey, are you taking on any new residential projects around Carroll County? We built Townraise where local homeowners post carpentry, tree clearing, electrical, and plowing jobs. You get listed with verified photo showcases of your past work and receive direct phone requests with zero lead fees. Check it out at unitedoasis.net/work."`)}
                     className="px-3 py-1 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/20 transition-all cursor-pointer flex items-center gap-1.5"
                   >
                     <Copy className="w-3.5 h-3.5" />
@@ -835,7 +835,7 @@ export default function SpreadTheWordPage() {
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#06060a] border border-white/5 text-xs text-slate-200 leading-relaxed font-sans italic">
-                  "Are you taking on new residential projects in Carroll County? We created Townraise where local homeowners can browse your before/after project photos and request quotes directly to your phone. <strong>Zero lead fees</strong>, no Angi commissions. You can claim your trade profile today at townraise.org/work."
+                  "Are you taking on new residential projects in Carroll County? We created Townraise where local homeowners can browse your before/after project photos and request quotes directly to your phone. <strong>Zero lead fees</strong>, no Angi commissions. You can claim your trade profile today at unitedoasis.net/work."
                 </div>
               </div>
 
@@ -848,7 +848,7 @@ export default function SpreadTheWordPage() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleCopy('p3', `"Have you checked out Townraise on your phone? It lets you order food directly from local roadside diners, get 4x4 mountain delivery (even to lake docks and campsites), hire verified local handymen, and explore tourist scavenger hunts with reward discounts across Carroll County. You can put it right on your phone home screen like an app: townraise.org."`)}
+                    onClick={() => handleCopy('p3', `"Have you checked out Townraise on your phone? It lets you order food directly from local roadside diners, get 4x4 mountain delivery (even to lake docks and campsites), hire verified local handymen, and explore tourist scavenger hunts with reward discounts across Carroll County. You can put it right on your phone home screen like an app: unitedoasis.net."`)}
                     className="px-3 py-1 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/20 transition-all cursor-pointer flex items-center gap-1.5"
                   >
                     <Copy className="w-3.5 h-3.5" />
@@ -857,7 +857,7 @@ export default function SpreadTheWordPage() {
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#06060a] border border-white/5 text-xs text-slate-200 leading-relaxed font-sans italic">
-                  "Have you installed Townraise on your phone? It lets you order food directly from local diners, get 4x4 mountain delivery to your doorstep or lake dock, hire local contractors, and stamp digital scavenger hunt passports for discounts across Carroll County. Just open townraise.org on your phone!"
+                  "Have you installed Townraise on your phone? It lets you order food directly from local diners, get 4x4 mountain delivery to your doorstep or lake dock, hire local contractors, and stamp digital scavenger hunt passports for discounts across Carroll County. Just open unitedoasis.net on your phone!"
                 </div>
               </div>
 
@@ -883,7 +883,7 @@ export default function SpreadTheWordPage() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => shareViaEmail('Townraise: Launch of Independent Carroll County Local Commerce Network', `FOR IMMEDIATE RELEASE:\n\nTownraise Launches Sovereign Local Network & 4x4 Courier Dispatch for Carroll County & Western Maine\n\nEffingham, NH — A new decentralized community platform, Townraise (https://townraise.org), has officially launched to empower independent merchants, roadside diners, trade contractors, and residents across Carroll County.\n\nFounded by local organizer Sean Martin, Townraise provides zero-commission storefronts, physical NFC smart review cards, and direct 4x4 mountain courier dispatch.\n\nLearn more at https://townraise.org or contact Sean Martin at (508) 507-0305 / frijj555@gmail.com.`)}
+                  onClick={() => shareViaEmail('Townraise: Launch of Independent Carroll County Local Commerce Network', `FOR IMMEDIATE RELEASE:\n\nTownraise Launches Sovereign Local Network & 4x4 Courier Dispatch for Carroll County & Western Maine\n\nEffingham, NH — A new decentralized community platform, Townraise (https://unitedoasis.net), has officially launched to empower independent merchants, roadside diners, trade contractors, and residents across Carroll County.\n\nFounded by local organizer Sean Martin, Townraise provides zero-commission storefronts, physical NFC smart review cards, and direct 4x4 mountain courier dispatch.\n\nLearn more at https://unitedoasis.net or contact Sean Martin at (508) 507-0305 / frijj555@gmail.com.`)}
                   className="px-4 py-2 rounded-xl bg-amber-500 text-black text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer self-start shrink-0"
                 >
                   <Mail className="w-3.5 h-3.5" /> Email Local Papers
@@ -900,7 +900,7 @@ export default function SpreadTheWordPage() {
                 </h4>
 
                 <p>
-                  <strong>EFFINGHAM, NH</strong> — Today marks the official launch of <strong>Townraise</strong> (<a href="https://townraise.org" className="underline font-bold text-blue-800">townraise.org</a>), a sovereign local commerce lattice designed to unite independent merchants, roadside eateries, carpenters, tree service specialists, and couriers under one unified system.
+                  <strong>EFFINGHAM, NH</strong> — Today marks the official launch of <strong>Townraise</strong> (<a href="https://unitedoasis.net" className="underline font-bold text-blue-800">unitedoasis.net</a>), a sovereign local commerce lattice designed to unite independent merchants, roadside eateries, carpenters, tree service specialists, and couriers under one unified system.
                 </p>
 
                 <p>
@@ -915,7 +915,7 @@ export default function SpreadTheWordPage() {
                   <strong>Media & Merchant Inquiries:</strong><br />
                   Sean Martin, Founding Vanguard Lead<br />
                   Phone: (508) 507-0305 | Email: frijj555@gmail.com<br />
-                  Platform URL: https://townraise.org
+                  Platform URL: https://unitedoasis.net
                 </div>
               </div>
 

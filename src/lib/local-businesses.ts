@@ -84,6 +84,6 @@ export function buildGoogleReviewUrl(placeId?: string, businessName?: string, to
 }
 
 export function buildSmartTapUrl(cardId: string, origin?: string): string {
-  const base = origin || (typeof window !== 'undefined' ? window.location.origin : 'https://townraise.org');
+  const base = origin || (typeof window !== 'undefined' ? window.location.origin : 'https://unitedoasis.net');
   return `${base}/tap/${cardId}`;
 }

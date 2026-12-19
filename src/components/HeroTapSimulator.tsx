@@ -114,7 +114,7 @@ export default function HeroTapSimulator() {
 
     const newUser = registerUser({
       name: customName.trim(),
-      email: `${customName.toLowerCase().replace(/\s+/g, '.')}@townraise.org`,
+      email: `${customName.toLowerCase().replace(/\s+/g, '.')}@unitedoasis.net`,
       phone: customPhone.trim(),
       pin: customPin.trim(),
       role: customRole,

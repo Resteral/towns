@@ -200,7 +200,7 @@ export default function NfcRewardCardProgrammerPage() {
       type: 'writing',
       message: `Hold physical NFC card against the back of your phone to program "${cardToWrite.businessName}"...`
     });
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://townraise.org';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://unitedoasis.net';
     const res = await writeNfcRewardCardWithWebNfc(cardToWrite, origin);
     setNfcStatus({
       type: res.success ? 'success' : 'error',
@@ -237,7 +237,7 @@ export default function NfcRewardCardProgrammerPage() {
     }
   };
 
-  const originUrl = typeof window !== 'undefined' ? window.location.origin : 'https://townraise.org';
+  const originUrl = typeof window !== 'undefined' ? window.location.origin : 'https://unitedoasis.net';
   const activeTapUrl = selectedCard ? generateTapRouterUrl(selectedCard.id, originUrl) : `${originUrl}/tap/card-oasis-main`;
   const visitsNeeded = Math.max(1, Math.ceil((Number(nextVisitRewardGoal) || 100) / (Number(visitPointsPerTap) || 25)));
 

@@ -91,10 +91,10 @@ export default function SmsAutomationHubPage() {
     const rendered = selectedWorkflow.smsTemplate
       .replace(/{BusinessName}/g, selectedWorkflow.targetBusinessName)
       .replace(/{CustomerName}/g, testCustomerName)
-      .replace(/{ReviewLink}/g, 'https://townraise.org/r/pnb-eats')
+      .replace(/{ReviewLink}/g, 'https://unitedoasis.net/r/pnb-eats')
       .replace(/{KeypadCode}/g, '4892#')
-      .replace(/{ConciergeLink}/g, 'https://townraise.org/guest/pine-cove')
-      .replace(/{OrderLink}/g, 'https://townraise.org/menu/pnb-eats')
+      .replace(/{ConciergeLink}/g, 'https://unitedoasis.net/guest/pine-cove')
+      .replace(/{OrderLink}/g, 'https://unitedoasis.net/menu/pnb-eats')
       .replace(/{AppointmentTime}/g, 'Tomorrow at 10:30 AM')
       .replace(/{Offer}/g, '15% Off Your Next Meal');
 
@@ -509,10 +509,10 @@ export default function SmsAutomationHubPage() {
                       ? editingTemplate
                           .replace(/{BusinessName}/g, selectedWorkflow.targetBusinessName)
                           .replace(/{CustomerName}/g, testCustomerName)
-                          .replace(/{ReviewLink}/g, 'https://townraise.org/r/pnb-eats')
+                          .replace(/{ReviewLink}/g, 'https://unitedoasis.net/r/pnb-eats')
                           .replace(/{KeypadCode}/g, '4892#')
-                          .replace(/{ConciergeLink}/g, 'https://townraise.org/guest/pine-cove')
-                          .replace(/{OrderLink}/g, 'https://townraise.org/menu/pnb-eats')
+                          .replace(/{ConciergeLink}/g, 'https://unitedoasis.net/guest/pine-cove')
+                          .replace(/{OrderLink}/g, 'https://unitedoasis.net/menu/pnb-eats')
                           .replace(/{AppointmentTime}/g, 'Tomorrow at 10:30 AM')
                           .replace(/{Offer}/g, '15% Off Your Next Meal')
                       : 'Hello from Townraise Automation!'}

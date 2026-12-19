@@ -1,6 +1,6 @@
 import { NfcCardConfig } from './types';
 
-export function generateTapRouterUrl(cardId: string, baseUrl: string = 'https://townraise.org'): string {
+export function generateTapRouterUrl(cardId: string, baseUrl: string = 'https://unitedoasis.net'): string {
   const cleanBase = baseUrl.replace(/\/$/, '');
   return `${cleanBase}/tap/${encodeURIComponent(cardId)}`;
 }
@@ -11,7 +11,7 @@ export function isWebNfcSupported(): boolean {
 
 export async function writeNfcRewardCardWithWebNfc(
   card: NfcCardConfig,
-  baseUrl: string = typeof window !== 'undefined' ? window.location.origin : 'https://townraise.org'
+  baseUrl: string = typeof window !== 'undefined' ? window.location.origin : 'https://unitedoasis.net'
 ): Promise<{ success: boolean; message: string; serialNumber?: string }> {
   if (!isWebNfcSupported()) {
     return {

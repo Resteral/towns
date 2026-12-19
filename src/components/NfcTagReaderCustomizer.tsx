@@ -148,7 +148,7 @@ export const ALL_NFC_CAPABILITIES: NfcCapabilityItem[] = [
     chipRecommendation: 'NTAG213 (Compact URL)',
     sampleHeadline: 'Tap table to browse live menu & order!',
     realWorldExample: 'PNB Eats Roadside Grill & Patio (Route 25, Effingham).',
-    defaultPayload: 'https://townraise.org/site/pnb-eats'
+    defaultPayload: 'https://unitedoasis.net/site/pnb-eats'
   },
   {
     id: 'driver_dispatch',
@@ -228,7 +228,7 @@ export const ALL_NFC_CAPABILITIES: NfcCapabilityItem[] = [
     chipRecommendation: 'NTAG213',
     sampleHeadline: 'Tap to check in & earn +35 Townraise Loyalty Points!',
     realWorldExample: 'All participating merchants across Effingham, Ossipee, Freedom, and Tamworth.',
-    defaultPayload: 'https://townraise.org/rewards?checkin=store-loyalty'
+    defaultPayload: 'https://unitedoasis.net/rewards?checkin=store-loyalty'
   },
   {
     id: 'event_ticket',
@@ -244,7 +244,7 @@ export const ALL_NFC_CAPABILITIES: NfcCapabilityItem[] = [
     chipRecommendation: 'NTAG213 / NTAG215',
     sampleHeadline: 'Tap to check-in with your Townraise Event Pass!',
     realWorldExample: 'Tamworth Distillers Craft Spirits Tasting & North Conway Foliage Craft Fair.',
-    defaultPayload: 'https://townraise.org/events'
+    defaultPayload: 'https://unitedoasis.net/events'
   },
   {
     id: 'work_quote',
@@ -260,7 +260,7 @@ export const ALL_NFC_CAPABILITIES: NfcCapabilityItem[] = [
     chipRecommendation: 'NTAG213',
     sampleHeadline: 'Tap to view Before & After transformations & get quote!',
     realWorldExample: 'Walt Henderson Carpentry, Ossipee Valley Tree Works & Carroll County Trades.',
-    defaultPayload: 'https://townraise.org/work?tab=gallery'
+    defaultPayload: 'https://unitedoasis.net/work?tab=gallery'
   },
   {
     id: 'wifi',
@@ -308,7 +308,7 @@ export const ALL_NFC_CAPABILITIES: NfcCapabilityItem[] = [
     chipRecommendation: 'NTAG213',
     sampleHeadline: 'Tap to see pet owner contact info & medical details!',
     realWorldExample: 'Carroll County family pets, hunting dogs, and contractor toolkits.',
-    defaultPayload: 'https://townraise.org/contact?item=pet-tag-max'
+    defaultPayload: 'https://unitedoasis.net/contact?item=pet-tag-max'
   },
   {
     id: 'shortcuts',
@@ -340,7 +340,7 @@ export const ALL_NFC_CAPABILITIES: NfcCapabilityItem[] = [
     chipRecommendation: 'NTAG213',
     sampleHeadline: 'Tap to enter the live Carroll County Town Node!',
     realWorldExample: 'Effingham, Ossipee, Freedom, and Conway town welcome kiosks.',
-    defaultPayload: 'https://townraise.org/towns?town=Effingham'
+    defaultPayload: 'https://unitedoasis.net/towns?town=Effingham'
   },
   {
     id: 'url',
@@ -356,7 +356,7 @@ export const ALL_NFC_CAPABILITIES: NfcCapabilityItem[] = [
     chipRecommendation: 'NTAG213 / NTAG215 / NTAG216',
     sampleHeadline: 'Tap phone to launch custom experience!',
     realWorldExample: 'Custom brand campaigns and real estate virtual tours.',
-    defaultPayload: 'https://townraise.org'
+    defaultPayload: 'https://unitedoasis.net'
   }
 ];
 
@@ -390,9 +390,9 @@ const PRESET_SIMULATED_TAGS: { name: string; desc: string; data: ScannedTagData 
       records: [
         {
           type: 'URI (NDEF Record #1)',
-          payload: 'https://townraise.org/tap/card-oasis-smoke-world',
+          payload: 'https://unitedoasis.net/tap/card-oasis-smoke-world',
           description: 'Smart Google Review Funnel for Smoke World Ossipee',
-          actionUrl: 'https://townraise.org/tap/card-oasis-smoke-world'
+          actionUrl: 'https://unitedoasis.net/tap/card-oasis-smoke-world'
         }
       ],
       timestamp: 'Just now (Simulated NFC Tap)'
@@ -432,9 +432,9 @@ const PRESET_SIMULATED_TAGS: { name: string; desc: string; data: ScannedTagData 
       records: [
         {
           type: 'URI (NDEF Record #1)',
-          payload: 'https://townraise.org/site/pnb-eats?table=4',
+          payload: 'https://unitedoasis.net/site/pnb-eats?table=4',
           description: 'PNB Eats Table #4 Dine-In Menu & Instant Ticket',
-          actionUrl: 'https://townraise.org/site/pnb-eats?table=4'
+          actionUrl: 'https://unitedoasis.net/site/pnb-eats?table=4'
         },
         {
           type: 'Text (NDEF Record #2)',
@@ -464,9 +464,9 @@ const PRESET_SIMULATED_TAGS: { name: string; desc: string; data: ScannedTagData 
         },
         {
           type: 'URI (NDEF Record #2)',
-          payload: 'https://townraise.org/work?tab=gallery',
+          payload: 'https://unitedoasis.net/work?tab=gallery',
           description: 'Interactive Before & After Project Portfolio',
-          actionUrl: 'https://townraise.org/work?tab=gallery'
+          actionUrl: 'https://unitedoasis.net/work?tab=gallery'
         }
       ],
       timestamp: 'Just now (Simulated NFC Tap)'
@@ -505,7 +505,7 @@ const PRESET_SIMULATED_TAGS: { name: string; desc: string; data: ScannedTagData 
       records: [
         {
           type: 'URI (Emergency Pet Record)',
-          payload: 'https://townraise.org/contact?item=pet-tag-max',
+          payload: 'https://unitedoasis.net/contact?item=pet-tag-max',
           description: 'Max (Golden Retriever) • Owner Phone: (508) 507-0305 • Reward Offered',
           actionUrl: 'tel:5085070305'
         }
@@ -556,7 +556,7 @@ export default function NfcTagReaderCustomizer() {
   const [businessName, setBusinessName] = useState(currentUser?.name ? `${currentUser.name}'s Oasis Community Pass` : 'Oasis Carroll County Regional Pass');
   const [headline, setHeadline] = useState('Tap phone for instant Carroll County perks & 1-tap courier dispatch!');
   const [googleReviewUrl, setGoogleReviewUrl] = useState('https://search.google.com/local/writereview?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4');
-  const [customUrl, setCustomUrl] = useState('https://townraise.org');
+  const [customUrl, setCustomUrl] = useState('https://unitedoasis.net');
   const [paypalUsername, setPaypalUsername] = useState('seanhse97');
   const [paypalEmail, setPaypalEmail] = useState('seanhse97@gmail.com');
   const [socialUrl, setSocialUrl] = useState('https://instagram.com/townraise');
@@ -601,7 +601,7 @@ export default function NfcTagReaderCustomizer() {
   const [batchTargetCount, setBatchTargetCount] = useState<number>(100);
   const [batchPreset, setBatchPreset] = useState<'oasis_community' | 'courier_lifeline' | 'biz_review_sample' | 'event_door_pass' | 'tourist_landmark' | 'store_hunt_beacon' | 'custom_sequence'>('oasis_community');
   const [batchPrefix, setBatchPrefix] = useState('OASIS-PASS-');
-  const [batchCustomBaseUrl, setBatchCustomBaseUrl] = useState('https://townraise.org/claim?pass=');
+  const [batchCustomBaseUrl, setBatchCustomBaseUrl] = useState('https://unitedoasis.net/claim?pass=');
   const [isBatchConveyorActive, setIsBatchConveyorActive] = useState(false);
   const [currentBatchIndex, setCurrentBatchIndex] = useState(0);
   const [isAutoTurboFlashing, setIsAutoTurboFlashing] = useState(false);
@@ -617,22 +617,22 @@ export default function NfcTagReaderCustomizer() {
       let typeLabel = '';
 
       if (preset === 'oasis_community') {
-        payload = `https://townraise.org/claim?pass=${serial}&welcome=50`;
+        payload = `https://unitedoasis.net/claim?pass=${serial}&welcome=50`;
         typeLabel = 'Oasis Rewards for Applying Pass (+50 Pts)';
       } else if (preset === 'courier_lifeline') {
-        payload = `https://townraise.org/courier?card=${serial}&directPhone=5085070305&paypal=seanhse97`;
+        payload = `https://unitedoasis.net/courier?card=${serial}&directPhone=5085070305&paypal=seanhse97`;
         typeLabel = 'Sean Martin 4x4 Hotline & Lifeline';
       } else if (preset === 'biz_review_sample') {
-        payload = `https://townraise.org/tap/trial-${serial}`;
+        payload = `https://unitedoasis.net/tap/trial-${serial}`;
         typeLabel = 'Merchant 5-Star Review Sample';
       } else if (preset === 'event_door_pass') {
-        payload = `https://townraise.org/events?ticket=${serial}`;
+        payload = `https://unitedoasis.net/events?ticket=${serial}`;
         typeLabel = 'Carroll County Event VIP Pass';
       } else if (preset === 'tourist_landmark') {
-        payload = `https://townraise.org/tourist-hunts?checkin=${serial}`;
+        payload = `https://unitedoasis.net/tourist-hunts?checkin=${serial}`;
         typeLabel = 'Tourist Attraction Landmark Tag';
       } else if (preset === 'store_hunt_beacon') {
-        payload = `https://townraise.org/store-hunting?spot=${serial}`;
+        payload = `https://unitedoasis.net/store-hunting?spot=${serial}`;
         typeLabel = 'In-Store Mystery Perk NFC Beacon';
       } else {
         payload = `${baseUrl}${serial}`;
@@ -660,22 +660,22 @@ export default function NfcTagReaderCustomizer() {
   const handlePresetChange = (newPreset: typeof batchPreset) => {
     setBatchPreset(newPreset);
     let pfx = 'OASIS-PASS-';
-    let base = 'https://townraise.org/claim?pass=';
+    let base = 'https://unitedoasis.net/claim?pass=';
     if (newPreset === 'courier_lifeline') {
       pfx = 'SEAN-4X4-';
-      base = 'https://townraise.org/courier?card=';
+      base = 'https://unitedoasis.net/courier?card=';
     } else if (newPreset === 'biz_review_sample') {
       pfx = 'REVIEW-';
-      base = 'https://townraise.org/tap/trial-';
+      base = 'https://unitedoasis.net/tap/trial-';
     } else if (newPreset === 'event_door_pass') {
       pfx = 'VIP-DOOR-';
-      base = 'https://townraise.org/events?ticket=';
+      base = 'https://unitedoasis.net/events?ticket=';
     } else if (newPreset === 'tourist_landmark') {
       pfx = 'LANDMARK-NH-';
-      base = 'https://townraise.org/tourist-hunts?checkin=';
+      base = 'https://unitedoasis.net/tourist-hunts?checkin=';
     } else if (newPreset === 'store_hunt_beacon') {
       pfx = 'STORE-HUNT-';
-      base = 'https://townraise.org/store-hunting?spot=';
+      base = 'https://unitedoasis.net/store-hunting?spot=';
     }
     setBatchPrefix(pfx);
     setBatchCustomBaseUrl(base);
@@ -818,7 +818,7 @@ export default function NfcTagReaderCustomizer() {
     if (tableNum !== undefined) setMenuTableNumber(tableNum);
 
     const sf = storefronts?.find(s => s.slug === slug);
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://townraise.org';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://unitedoasis.net';
     const targetLink = `${origin}/site/${slug}${tNum.trim() ? `?table=${encodeURIComponent(tNum.trim())}` : ''}`;
 
     setCustomUrl(targetLink);
@@ -843,7 +843,7 @@ export default function NfcTagReaderCustomizer() {
         return googleReviewUrl || 'https://search.google.com/local/writereview';
       case 'menu': {
         if (customUrl && customUrl.includes('/site/')) return customUrl;
-        const origin = typeof window !== 'undefined' ? window.location.origin : 'https://townraise.org';
+        const origin = typeof window !== 'undefined' ? window.location.origin : 'https://unitedoasis.net';
         return `${origin}/site/${selectedMenuSlug || 'pnb-eats'}${menuTableNumber.trim() ? `?table=${encodeURIComponent(menuTableNumber.trim())}` : ''}`;
       }
       case 'driver_dispatch':
@@ -855,11 +855,11 @@ export default function NfcTagReaderCustomizer() {
       case 'social_hub':
         return socialUrl || 'https://instagram.com/townraise';
       case 'loyalty_pass':
-        return `https://townraise.org/rewards?checkin=${encodeURIComponent(businessName)}`;
+        return `https://unitedoasis.net/rewards?checkin=${encodeURIComponent(businessName)}`;
       case 'event_ticket':
-        return `https://townraise.org/events`;
+        return `https://unitedoasis.net/events`;
       case 'work_quote':
-        return `https://townraise.org/work?tab=gallery`;
+        return `https://unitedoasis.net/work?tab=gallery`;
       case 'wifi':
         return `WIFI:S:${wifiData.ssid};T:${wifiData.encryption};P:${wifiData.password};;`;
       case 'sms':
@@ -869,10 +869,10 @@ export default function NfcTagReaderCustomizer() {
       case 'shortcuts':
         return `shortcuts://run-shortcut?name=${encodeURIComponent(shortcutName)}`;
       case 'town_node':
-        return `https://townraise.org/towns?town=${encodeURIComponent(selectedTownNode)}`;
+        return `https://unitedoasis.net/towns?town=${encodeURIComponent(selectedTownNode)}`;
       case 'url':
       default:
-        return customUrl || 'https://townraise.org';
+        return customUrl || 'https://unitedoasis.net';
     }
   };
 
@@ -1335,7 +1335,7 @@ export default function NfcTagReaderCustomizer() {
   // Open QR modal for any card in the fleet
   const handleOpenCardQrModal = async (card: NfcCardConfig) => {
     setActiveQrModalCard(card);
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://townraise.org';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://unitedoasis.net';
     const tapUrl = `${origin}/tap/${card.id}`;
     try {
       const qrUrl = await QRCode.toDataURL(tapUrl, {
@@ -1471,14 +1471,14 @@ export default function NfcTagReaderCustomizer() {
       setSelectedColor('#312e81');
       setBusinessName('Storefront Admin Login Key');
       setHeadline('Tap to instantly log in and manage your Townraise business storefront.');
-      setCustomUrl(`https://townraise.org/tap/admin-key-${Date.now().toString(36)}?magicToken=tr_adm_${Date.now().toString(36)}&role=merchant`);
+      setCustomUrl(`https://unitedoasis.net/tap/admin-key-${Date.now().toString(36)}?magicToken=tr_adm_${Date.now().toString(36)}&role=merchant`);
     } else if (presetKey === 'menu') {
       setActionType('menu');
       setSelectedEmoji('🍔');
       setSelectedColor('#78350f');
       setBusinessName('PNB Eats & Local Dining');
       setHeadline('Tap phone to view live menu & order directly from your table!');
-      setCustomUrl('https://townraise.org/site/pnb-eats');
+      setCustomUrl('https://unitedoasis.net/site/pnb-eats');
     } else if (presetKey === 'wifi') {
       setActionType('wifi');
       setSelectedEmoji('📡');
@@ -1496,14 +1496,14 @@ export default function NfcTagReaderCustomizer() {
       setSelectedColor('#831843');
       setBusinessName('Oasis VIP Rewards Pass');
       setHeadline('Tap phone to claim +50 Welcome Reward Points & local discounts!');
-      setCustomUrl('https://townraise.org/rewards?checkin=Oasis+VIP');
+      setCustomUrl('https://unitedoasis.net/rewards?checkin=Oasis+VIP');
     } else if (presetKey === 'url') {
       setActionType('url');
       setSelectedEmoji('🔗');
       setSelectedColor('#18181b');
       setBusinessName('Smart NFC Link Beacon');
       setHeadline('Tap phone to visit official website!');
-      setCustomUrl('https://townraise.org');
+      setCustomUrl('https://unitedoasis.net');
     }
     playDeliveryChime();
     confetti({ particleCount: 35, spread: 50 });
@@ -2065,7 +2065,7 @@ export default function NfcTagReaderCustomizer() {
                           type="text"
                           value={customUrl}
                           onChange={e => setCustomUrl(e.target.value)}
-                          placeholder="https://townraise.org/site/..."
+                          placeholder="https://unitedoasis.net/site/..."
                           className="w-full px-3 py-2 bg-black/60 border border-white/15 rounded-xl text-white text-xs focus:outline-none focus:border-amber-400 font-mono"
                         />
                       </div>
@@ -2588,7 +2588,7 @@ export default function NfcTagReaderCustomizer() {
                         <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 text-[11px] font-mono text-zinc-400 truncate">
                           <span className="text-amber-400 font-bold">Target: </span>
                           <span className="text-zinc-300">
-                            {card.customDestinationUrl || card.googleReviewUrl || `https://townraise.org/tap/${card.id}`}
+                            {card.customDestinationUrl || card.googleReviewUrl || `https://unitedoasis.net/tap/${card.id}`}
                           </span>
                         </div>
                       </div>
@@ -2618,13 +2618,13 @@ export default function NfcTagReaderCustomizer() {
                         <button
                           onClick={async () => {
                             if (!('NDEFReader' in window)) {
-                              alert(`Web NFC requires Chrome on Android. You can test or copy payload link: https://townraise.org/tap/${card.id}`);
+                              alert(`Web NFC requires Chrome on Android. You can test or copy payload link: https://unitedoasis.net/tap/${card.id}`);
                               return;
                             }
                             try {
                               const ndef = new (window as any).NDEFReader();
                               await ndef.write({
-                                records: [{ recordType: 'url', data: `https://townraise.org/tap/${card.id}` }]
+                                records: [{ recordType: 'url', data: `https://unitedoasis.net/tap/${card.id}` }]
                               });
                               playDeliveryChime();
                               confetti({ particleCount: 30, spread: 50 });
@@ -2699,7 +2699,7 @@ export default function NfcTagReaderCustomizer() {
                       desc: 'Brings anyone who taps to the dedicated rewards application page to unlock +50 welcome points, $5 credit & local perks.',
                       icon: '🎁',
                       badge: 'Instant Rewards for Applying',
-                      sampleUrl: 'https://townraise.org/claim?pass=OASIS-PASS-001'
+                      sampleUrl: 'https://unitedoasis.net/claim?pass=OASIS-PASS-001'
                     },
                     {
                       id: 'courier_lifeline',
@@ -2707,7 +2707,7 @@ export default function NfcTagReaderCustomizer() {
                       desc: 'Give to local drivers & motorists for 1-tap 24/7 towing (508-507-0305) & PayPal tipping.',
                       icon: '🛻',
                       badge: 'Emergency Recovery',
-                      sampleUrl: 'https://townraise.org/courier?card=SEAN-4X4-001'
+                      sampleUrl: 'https://unitedoasis.net/courier?card=SEAN-4X4-001'
                     },
                     {
                       id: 'biz_review_sample',
@@ -2715,7 +2715,7 @@ export default function NfcTagReaderCustomizer() {
                       desc: 'Give free samples to shop owners in Effingham, Ossipee, Freedom & Conway.',
                       icon: '⭐',
                       badge: 'Merchant Onboarding',
-                      sampleUrl: 'https://townraise.org/tap/trial-REVIEW-001'
+                      sampleUrl: 'https://unitedoasis.net/tap/trial-REVIEW-001'
                     },
                     {
                       id: 'event_door_pass',
@@ -2723,7 +2723,7 @@ export default function NfcTagReaderCustomizer() {
                       desc: 'Fast-track door pass for concert nights, craft fairs & brewery tastings.',
                       icon: '🎟️',
                       badge: 'Event Check-In',
-                      sampleUrl: 'https://townraise.org/events?ticket=VIP-001'
+                      sampleUrl: 'https://unitedoasis.net/events?ticket=VIP-001'
                     },
                     {
                       id: 'tourist_landmark',
@@ -2731,7 +2731,7 @@ export default function NfcTagReaderCustomizer() {
                       desc: 'Flash waterproof NFC stickers for covered bridges, historic depots, scenic trailheads & local breweries.',
                       icon: '🧭',
                       badge: 'Tourist Hunt Checkpoint',
-                      sampleUrl: 'https://townraise.org/tourist-hunts?checkin=LANDMARK-NH-001'
+                      sampleUrl: 'https://unitedoasis.net/tourist-hunts?checkin=LANDMARK-NH-001'
                     },
                     {
                       id: 'store_hunt_beacon',
@@ -2739,7 +2739,7 @@ export default function NfcTagReaderCustomizer() {
                       desc: 'Program checkout counter NFC stands to reveal secret in-store discounts, free tastings & store stamps.',
                       icon: '🛍️',
                       badge: 'Store Hunting Beacon',
-                      sampleUrl: 'https://townraise.org/store-hunting?spot=STORE-HUNT-001'
+                      sampleUrl: 'https://unitedoasis.net/store-hunting?spot=STORE-HUNT-001'
                     },
                   ].map(preset => (
                     <button
@@ -3715,7 +3715,7 @@ export default function NfcTagReaderCustomizer() {
                           type="url"
                           value={customUrl}
                           onChange={e => setCustomUrl(e.target.value)}
-                          placeholder="https://townraise.org/site/..."
+                          placeholder="https://unitedoasis.net/site/..."
                           className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-xl text-white text-xs font-mono focus:outline-none focus:border-amber-400"
                         />
                       </div>
@@ -4406,7 +4406,7 @@ export default function NfcTagReaderCustomizer() {
                 <span className="text-[10px] text-zinc-400">Universal Dynamic Funnel</span>
               </div>
               <p className="text-white font-bold truncate">
-                https://townraise.org/tap/{activeQrModalCard.id}
+                https://unitedoasis.net/tap/{activeQrModalCard.id}
               </p>
               {activeQrModalCard.customDestinationUrl && (
                 <div className="pt-1 border-t border-white/5 text-[11px] text-zinc-400 truncate">
@@ -4420,7 +4420,7 @@ export default function NfcTagReaderCustomizer() {
             <div className="grid grid-cols-2 gap-2 pt-2">
               <button
                 onClick={() => {
-                  navigator.clipboard.writeText(`https://townraise.org/tap/${activeQrModalCard.id}`);
+                  navigator.clipboard.writeText(`https://unitedoasis.net/tap/${activeQrModalCard.id}`);
                   setWriteSuccessMsg('Copied Tap URL to clipboard!');
                   setTimeout(() => setWriteSuccessMsg(null), 3000);
                 }}

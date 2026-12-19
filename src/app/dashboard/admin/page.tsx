@@ -250,7 +250,7 @@ export default function AdminDashboardPage() {
       const tableParam = writerTableNumber.trim() ? `?table=${encodeURIComponent(writerTableNumber.trim())}` : '';
       return `${base}/site/${writerSelectedStore}${tableParam}`;
     }
-    return `https://townraise.org/site/${writerSelectedStore}`;
+    return `https://unitedoasis.net/site/${writerSelectedStore}`;
   }, [writerSelectedStore, writerTableNumber, writerCustomUrl]);
 
   // Generate QR for writer
@@ -346,12 +346,12 @@ export default function AdminDashboardPage() {
     setFormContactCompany('Townraise NH Labs');
     setFormContactPhone('508-507-0305');
     setFormContactEmail('frijj555@gmail.com');
-    setFormContactWebsite('https://townraise.org');
+    setFormContactWebsite('https://unitedoasis.net');
     setFormContactAddress('Effingham, NH');
     setFormContactLinkedIn('https://linkedin.com/in/sean-martin-nh');
     setFormContactInstagram('https://instagram.com/townraise_nh');
     setFormContactBio('Building sovereign local economy nodes, decentralized commerce dispatch, and custom programmable NFC hardware across Carroll County.');
-    setFormGoogleReviewUrl('https://townraise.org/contact');
+    setFormGoogleReviewUrl('https://unitedoasis.net/contact');
     setFormGooglePlaceId('');
     setFormMode('smart_funnel');
     setFormThresholdStars(4);
@@ -367,10 +367,10 @@ export default function AdminDashboardPage() {
     setFormWifiSsid('CabinGuest_WiFi_5G');
     setFormWifiPassword('Ossipee2026!');
     setFormWifiAuthType('WPA');
-    setFormCabinHouseGuideUrl('https://townraise.org/courier');
+    setFormCabinHouseGuideUrl('https://unitedoasis.net/courier');
     setFormHuntBeaconId(`beacon-${Math.random().toString(36).substring(2, 7)}`);
     setFormHuntSecretPerk('15% Off Your Next Local Order');
-    setFormDirectTargetUrl('https://townraise.org');
+    setFormDirectTargetUrl('https://unitedoasis.net');
     setFormLogoUrl('👑');
     setFormPrimaryColor('#f59e0b');
     setFormAssignedLocation('Main Counter');
@@ -448,7 +448,7 @@ export default function AdminDashboardPage() {
       contactLinkedIn: formContactLinkedIn.trim(),
       contactInstagram: formContactInstagram.trim(),
       contactBio: formContactBio.trim(),
-      googleReviewUrl: formGoogleReviewUrl.trim() || 'https://townraise.org',
+      googleReviewUrl: formGoogleReviewUrl.trim() || 'https://unitedoasis.net',
       googlePlaceId: formGooglePlaceId.trim(),
       mode: formMode,
       thresholdStars: formThresholdStars,
@@ -554,7 +554,7 @@ export default function AdminDashboardPage() {
     if (res.success && res.serialNumber) {
       setScannedTagResult({
         serialNumber: res.serialNumber,
-        records: res.records || ['NDEF URI: https://townraise.org']
+        records: res.records || ['NDEF URI: https://unitedoasis.net']
       });
       playDeliveryChime();
       showCopied(`✓ Scanned Chip UID: ${res.serialNumber}`);
@@ -627,7 +627,7 @@ export default function AdminDashboardPage() {
     const matchedStore = storefronts.find(s => s.slug === newProdStoreSlug) || storefronts[0];
     const generatedMenuUrl = typeof window !== 'undefined' 
       ? `${window.location.origin}/site/${matchedStore.slug}`
-      : `https://townraise.org/site/${matchedStore.slug}`;
+      : `https://unitedoasis.net/site/${matchedStore.slug}`;
 
     const featuresList = newProdFeatures
       .split('\n')
@@ -2893,7 +2893,7 @@ export default function AdminDashboardPage() {
                         <label className="text-xs font-mono uppercase text-zinc-400">Website URL</label>
                         <input
                           type="url"
-                          placeholder="https://townraise.org"
+                          placeholder="https://unitedoasis.net"
                           value={formContactWebsite}
                           onChange={(e) => setFormContactWebsite(e.target.value)}
                           className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"

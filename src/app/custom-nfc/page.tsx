@@ -469,7 +469,7 @@ function CustomNfcStudioContent() {
   const activeHardwareObj = HARDWARE_OPTIONS.find((h) => h.id === hardwareFormFactor) || HARDWARE_OPTIONS[0];
   const previewTapUrl = savedCardId ? `/tap/${savedCardId}` : `/tap/${cards[0]?.id || 'preview'}`;
   const fullTapUrl =
-    typeof window !== 'undefined' ? `${window.location.origin}${previewTapUrl}` : `https://townraise.com${previewTapUrl}`;
+    typeof window !== 'undefined' ? `${window.location.origin}${previewTapUrl}` : `https://unitedoasis.net${previewTapUrl}`;
   const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=ffffff&color=000000&data=${encodeURIComponent(
     fullTapUrl
   )}`;

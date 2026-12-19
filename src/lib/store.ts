@@ -2275,7 +2275,7 @@ export function useNfcStore() {
       ...spotData,
       id: spotId,
       nfcTagId,
-      qrPayloadUrl: `https://townraise.org/store-hunting?circuit=${circuitId}&spot=${spotId}`,
+      qrPayloadUrl: `https://unitedoasis.net/store-hunting?circuit=${circuitId}&spot=${spotId}`,
       pointsReward: 35
     };
 

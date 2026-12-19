@@ -166,7 +166,7 @@ export default function NfcHardwareOrderModal({
   const totalAmount = subtotal + courierDeliveryFee;
 
   // Compute Programmed URLs
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://townraise.org';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://unitedoasis.net';
   const baseMenuUrl = activeStorefront ? `${origin}/site/${activeStorefront.slug}` : `${origin}/site/oasis-roastery-bakehouse`;
 
   const tableAssignments: string[] = [];
@@ -349,7 +349,7 @@ export default function NfcHardwareOrderModal({
                     </div>
                     <div className="space-y-0.5 truncate">
                       <p className="text-xs font-bold text-white truncate">{sf.businessName}</p>
-                      <p className="text-[10px] font-mono text-zinc-400 truncate">townraise.org/site/{sf.slug}</p>
+                      <p className="text-[10px] font-mono text-zinc-400 truncate">unitedoasis.net/site/{sf.slug}</p>
                     </div>
                   </button>
                 ))}

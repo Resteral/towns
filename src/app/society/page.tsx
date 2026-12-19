@@ -436,7 +436,7 @@ export default function SocietyTreasureHuntPage() {
               <div className="flex flex-wrap items-center justify-center gap-3 w-full max-w-md">
                 <button
                   onClick={() => {
-                    navigator.clipboard.writeText(`https://townraise.org/society?member=${encodeURIComponent(currentUser?.name || 'sean')}`);
+                    navigator.clipboard.writeText(`https://unitedoasis.net/society?member=${encodeURIComponent(currentUser?.name || 'sean')}`);
                     showToast('✓ Copied Society Pass URL to clipboard!');
                   }}
                   className="flex-1 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-2"
